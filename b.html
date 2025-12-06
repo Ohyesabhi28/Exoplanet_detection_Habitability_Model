@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyperparameter Configuration Table</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', serif;
+            background-color: white;
+            margin: 40px;
+            color: #000;
+            line-height: 1.4;
+        }
+        
+        .table-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .table-title {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 14pt;
+            text-transform: uppercase;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: white;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid #000;
+            font-size: 12pt;
+        }
+        
+        td {
+            padding: 10px 15px;
+            border: 1px solid #000;
+            font-size: 11pt;
+            vertical-align: middle;
+        }
+        
+        .model-cell {
+            font-weight: bold;
+            text-align: center;
+            vertical-align: middle;
+        }
+        
+        .parameter-cell {
+            text-align: left;
+            font-style: normal;
+        }
+        
+        .value-cell {
+            text-align: center;
+            font-weight: normal;
+        }
+        
+        .model-group {
+            border-left: 2px solid #000;
+        }
+        
+        .first-row {
+            border-top: 2px solid #000;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #ffffff;
+        }
+        
+        tr:nth-child(odd) {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="table-container">
+        <div class="table-title">
+            HYPERPARAMETERS FOR MACHINE LEARNING MODELS
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Model</th>
+                    <th>Hyperparameter</th>
+                    <th>Chosen Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="first-row">
+                    <td class="model-cell model-group" rowspan="4">Logistic Regression</td>
+                    <td class="parameter-cell">Regularization Strength (C)</td>
+                    <td class="value-cell">0.1</td>
+                </tr>
+                <tr>
+                    <td class="parameter-cell">Max Iterations</td>
+                    <td class="value-cell">1000</td>
+                </tr>
+                <tr>
+                    <td class="parameter-cell">Solver</td>
+                    <td class="value-cell">liblinear</td>
+                </tr>
+                <tr>
+                    <td class="parameter-cell">Random State</td>
+                    <td class="value-cell">42</td>
+                </tr>
+                <tr>
+                    <td class="model-cell model-group" rowspan="3">Random Forest</td>
+                    <td class="parameter-cell">Number of Estimators (n_estimators)</td>
+                    <td class="value-cell">50</td>
+                </tr>
+                <tr>
+                    <td class="parameter-cell">Maximum Tree Depth (max_depth)</td>
+                    <td class="value-cell">5</td>
+                </tr>
+                <tr>
+                    <td class="parameter-cell">Random State</td>
+                    <td class="value-cell">42</td>
+                </tr>
+                <tr>
+                    <td class="model-cell model-group" rowspan="4">XGBoost</td>
+                    <td class="parameter-cell">Number of Estimators (n_estimators)</td>
+                    <td class="value-cell">50</td>
+                </tr>
+                <tr>
+                    <td class="parameter-cell">Maximum Tree Depth (max_depth)</td>
+                    <td class="value-cell">5</td>
+                </tr>
+                <tr>
+                    <td class="parameter-cell">Label Encoding</td>
+                    <td class="value-cell">Disabled</td>
+                </tr>
+                <tr>
+                    <td class="parameter-cell">Evaluation Metric</td>
+                    <td class="value-cell">Log Loss</td>
+                </tr>
+                <tr>
+                    <td class="model-cell model-group" rowspan="4">Neural Network</td>
+                    <td class="parameter-cell">Layer Dimensions</td>
+                    <td class="value-cell">256, 128, 128, 1</td>
+                </tr>
+                <tr>
+                    <td class="parameter-cell">Optimizer</td>
+                    <td class="value-cell">Adam</td>
+                </tr>
+                <tr>
+                    <td class="parameter-cell">Loss Function</td>
+                    <td class="value-cell">Binary Crossentropy</td>
+                </tr>
+                <tr>
+                    <td class="parameter-cell">Epochs</td>
+                    <td class="value-cell">20</td>
+                </tr>
+                <tr>
+                    <td class="model-cell model-group" rowspan="4">Random Forest (Grid Search)</td>
+                    <td class="parameter-cell">Number of Estimators (n_estimators)</td>
+                    <td class="value-cell">100</td>
+                </tr>
+                <tr>
+                    <td class="parameter-cell">Criterion</td>
+                    <td class="value-cell">Gini</td>
+                </tr>
+                <tr>
+                    <td class="parameter-cell">Maximum Depth (max_depth)</td>
+                    <td class="value-cell">None</td>
+                </tr>
+                <tr>
+                    <td class="parameter-cell">Minimum Samples Split</td>
+                    <td class="value-cell">2</td>
+                </tr>
+                <tr>
+                    <td class="model-cell model-group" rowspan="4">AdaBoost</td>
+                    <td class="parameter-cell">Algorithm</td>
+                    <td class="value-cell">SAMME</td>
+                </tr>
+                <tr>
+                    <td class="parameter-cell">Base Estimator</td>
+                    <td class="value-cell">DecisionTreeClassifier (max_depth=3)</td>
+                </tr>
+                <tr>
+                    <td class="parameter-cell">Learning Rate</td>
+                    <td class="value-cell">0.95</td>
+                </tr>
+                <tr>
+                    <td class="parameter-cell">Number of Estimators (n_estimators)</td>
+                    <td class="value-cell">80</td>
+                </tr>
+                <tr>
+                    <td class="model-cell model-group" rowspan="5">Support Vector Machine</td>
+                    <td class="parameter-cell">Regularization Parameter (C)</td>
+                    <td class="value-cell">1.85</td>
+                </tr>
+                <tr>
+                    <td class="parameter-cell">Kernel Coefficient (gamma)</td>
+                    <td class="value-cell">scale</td>
+                </tr>
+                <tr>
+                    <td class="parameter-cell">Shrinking</td>
+                    <td class="value-cell">True</td>
+                </tr>
+                <tr>
+                    <td class="parameter-cell">Tolerance</td>
+                    <td class="value-cell">0.001</td>
+                </tr>
+                <tr>
+                    <td class="parameter-cell">Class Weight</td>
+                    <td class="value-cell">None, balanced</td>
+                </tr>
+                <tr>
+                    <td class="model-cell model-group" rowspan="2">Decision Tree</td>
+                    <td class="parameter-cell">Minimum Sample Split</td>
+                    <td class="value-cell">53</td>
+                </tr>
+                <tr>
+                    <td class="parameter-cell">Maximum Depth (max_depth)</td>
+                    <td class="value-cell">7</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
